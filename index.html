@@ -11,9 +11,101 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=2">
+<style>
+  /* ヘッダーを写真の上に重ねず一番上に固定 */
+  .header {
+    position: relative !important;
+    background: #17130f !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ヒーローエリア全体 */
+  .hero {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 750px !important;
+    aspect-ratio: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    padding: 280px 20px 45px !important;
+    background: #21180f !important;
+    overflow: hidden !important;
+  }
+
+  /* ★ゆずの写真を確実に表示させる */
+  .hero-image {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-image: url("https://yuzu-official.com") !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-repeat: no-repeat !important;
+    z-index: 1 !important;
+  }
+
+  /* お二人の顔は明るく、下の文字の後ろだけ暗くする */
+  .hero-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 12, 9, 0.05) 0%,
+      rgba(15, 12, 9, 0.25) 45%,
+      rgba(15, 12, 9, 0.92) 85%
+    ) !important;
+    z-index: 2 !important;
+  }
+
+  /* タイトル文字とボタンを写真・フィルターより手前に表示 */
+  .hero-content {
+    position: relative !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    text-align: center !important;
+    padding: 0 !important;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 72px) !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+  }
+
+  .gold-line {
+    margin: 16px auto !important;
+  }
+
+  .hero-button {
+    margin-top: 22px !important;
+  }
+
+  /* スマホ表示の調整 */
+  @media (max-width: 800px) {
+    .hero {
+      min-height: 560px !important;
+      padding: 220px 15px 30px !important;
+    }
+    .hero h1 {
+      font-size: 30px !important;
+    }
+    .hero-message {
+      font-size: 14px !important;
+    }
+    .hero-sub {
+      font-size: 11px !important;
+    }
+  }
+</style>
 </head>
 <body>
-
 <header class="header">
   <a href="index.html" class="logo">YUZU <span>LOVERS</span></a>
   <nav class="navigation">
