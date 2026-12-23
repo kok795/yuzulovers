@@ -1132,23 +1132,41 @@ img {
   .yuzu-carousel-arrow.next {
     right: 8px;
   }
+  /* ★最初の質問：ヘッダーのズレ・右の余白をなくす修正 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ★トップのゆずの写真を横幅いっぱいに広げ、顔が切れないように表示 */
+.hero {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1500 / 1000; /* 送っていただいた写真の縦横比に合わせる */
+  max-height: 90vh;          /* PC画面で縦に大きすぎないように調整 */
+}
+
+.hero-image {
+  background-size: cover;
+  background-position: center 20%; /* お二人の顔が中心にくるよう少し上寄りに調整 */
+}
+
+/* スマホで見たときに写真が切れないようにする設定 */
+@media (max-width: 768px) {
+  .hero {
+    height: auto;
+    min-height: 65vw; /* 写真の比率に合わせて高さを自動調整 */
+    padding-top: 90px; /* メニューと文字が重ならないための余白 */
+    padding-bottom: 40px;
+  }
+  
+  .hero-image {
+    background-size: cover;
+    background-position: center top;
+  }
+}
 
   .yuzu-carousel-dots {
     bottom: 10px;
   }
   }
-/* スライドショーやヒーロー画像の外枠（クラス名はご自身のコードに合わせてください） */
-.hero, .slider, .main-visual {
-  width: 100%;          /* 横幅を画面いっぱいにする */
-  max-width: none;      /* 横幅の上限制限（1200pxなど）があれば解除する */
-  height: 80vh;         /* 高さを画面の80%にする（全画面なら 100vh） */
-  margin: 0;            /* 外側の余白をなくす */
-  padding: 0;           /* 内側の余白をなくす */
-}
-
-/* 写真（imgタグ）自体の設定 */
-088bc2db-23d8-4c62-80bd-8ac6e61d343a.jpg {
-  width: 100%;          /* 枠いっぱいに広げる */
-  height: 100%;         /* 高さもしっかり合わせる */
-  object-fit: cover;    /* ★重要：写真の縦横比を保ったまま枠いっぱいにトリミングして敷き詰める */
-}
