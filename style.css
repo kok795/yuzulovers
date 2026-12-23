@@ -887,27 +887,68 @@ gap: 28px 14px;
 font-size: 14px;
 }
 }
-/* ★トップの文字（YUZU LOVERSなど）を下にずらし、お二人の顔と重ならないように調整 */
+/* ★トップエリアの高さをしっかり確保して、ロゴの重なりとお顔の被りを解消 */
 .hero {
-  align-items: flex-end;     /* 文字を中央ではなく下寄せに配置する */
-  padding-bottom: 50px;      /* 一番下からの余白（もっと下にしたい場合は 25px に減らす） */
+  width: 100%;
+  height: auto;
+  min-height: 750px;          /* 上下の重なりを防ぐための十分な高さを確保 */
+  aspect-ratio: auto;         /* 高さが足りなくなる原因の比率固定を解除 */
+  align-items: flex-end;      /* 文字ブロックを下に配置 */
+  padding-top: 150px;         /* 上のヘッダー（HOME・MOVIEの線）より確実に下に配置 */
+  padding-bottom: 45px;       /* 下のボタンが切れない余白 */
 }
 
-/* 文字が見えやすいように、写真の下半分だけ少し暗くする */
+.hero-image {
+  background-size: cover;
+  background-position: center 15%; /* お二人の顔が上のメニュー線と被らないよう少し下に調整 */
+}
+
+/* 文字ブロック全体の余白をスッキリさせる */
+.hero-content {
+  padding: 10px 20px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 75px); /* ロゴが大きすぎて2行になっていたのを1行に収める */
+  line-height: 1.2;
+}
+
+.gold-line {
+  margin: 18px auto;
+}
+
+.hero-button {
+  margin-top: 25px;
+}
+
+/* 写真の顔部分は明るく、文字の後ろだけ暗くして見やすくする */
 .hero-overlay {
   background: linear-gradient(
     to bottom,
-    rgba(15, 12, 9, 0.1) 0%,   /* 上の方（お二人の顔あたり）は明るく綺麗に見せる */
-    rgba(15, 12, 9, 0.35) 55%,
-    rgba(15, 12, 9, 0.85) 100% /* 下の方（文字の後ろ）は文字が読みやすいよう暗くする */
+    rgba(15, 12, 9, 0.25) 0%,
+    rgba(15, 12, 9, 0.15) 45%,
+    rgba(15, 12, 9, 0.85) 100%
   );
 }
 
-/* スマホで見たときの調整 */
+/* スマホ画面（横幅800px以下）の調整 */
 @media (max-width: 800px) {
   .hero {
-    min-height: 430px;       /* 高さを少し確保して文字と顔が被るのを防ぐ */
-    padding-top: 110px;      /* 上のヘッダー（ロゴ・メニュー）との距離をしっかり空ける */
-    padding-bottom: 25px;    /* 下からの余白 */
+    min-height: 580px;        /* スマホでも文字と上のロゴが絶対に被らない高さ */
+    padding-top: 130px;
+    padding-bottom: 30px;
+  }
+
+  .hero h1 {
+    font-size: 32px;          /* スマホで「YUZU LOVERS」が綺麗に1行で収まるサイズ */
+  }
+
+  .gold-line {
+    margin: 12px auto;
+  }
+
+  .hero-button {
+    margin-top: 18px;
+    padding: 10px 26px;
   }
 }
