@@ -952,3 +952,78 @@ font-size: 14px;
     padding: 10px 26px;
   }
 }
+/* ① ヘッダーを写真の上に重ねず、一番上に独立させる（これで上のロゴとは絶対に被りません） */
+.header {
+  position: relative !important;
+  background: #17130f !important;
+}
+
+/* ② 写真エリアを縦にしっかり広げ、文字を下半分（衣装の腰あたり）に配置する */
+.hero {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 780px !important;
+  aspect-ratio: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important; /* 文字を一番下へ移動 */
+  align-items: center !important;
+  padding: 260px 20px 45px !important;   /* 上に260pxの空間を空けてお二人の顔を丸ごと見せる */
+}
+
+/* ③ お二人の顔が上の枠に切れないように、写真の上端を基準に配置 */
+.hero-image {
+  background-size: cover !important;
+  background-position: center top !important; /* 写真の「上（頭・顔）」が切れないように固定 */
+}
+
+/* ④ お二人の顔は明るく、下の文字の後ろだけ暗くして読みやすくする */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 12, 9, 0.05) 0%,   /* 上半分（お二人の顔）はほぼそのままの明るさ */
+    rgba(15, 12, 9, 0.25) 45%,
+    rgba(15, 12, 9, 0.92) 85%   /* 下の方（文字の後ろ）はしっかり暗くする */
+  ) !important;
+}
+
+/* ⑤ タイトル文字を1行にスッキリ収める */
+.hero-content {
+  width: 100% !important;
+  max-width: 900px !important;
+  padding: 0 !important;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 72px) !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+
+.gold-line {
+  margin: 16px auto !important;
+}
+
+.hero-button {
+  margin-top: 22px !important;
+}
+
+/* スマホで見たときの調整 */
+@media (max-width: 800px) {
+  .hero {
+    min-height: 560px !important;
+    padding: 210px 15px 30px !important; /* スマホでもお二人の顔がしっかり見える上の余白 */
+  }
+
+  .hero h1 {
+    font-size: 30px !important;
+  }
+
+  .hero-message {
+    font-size: 14px !important;
+  }
+
+  .hero-sub {
+    font-size: 11px !important;
+  }
+}
