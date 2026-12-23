@@ -1137,23 +1137,11 @@ img {
     bottom: 10px;
   }
   }
-/* メニュー全体を囲むリスト（ulなど） */
 nav ul {
-  display: flex;       /* 横並びにする */
-  width: 100%;         /* 親要素の横幅いっぱいに広げる */
-  padding: 0;          /* デフォルトの左余白を消す */
-  margin: 0;           /* デフォルトの外側余白を消す */
-  list-style: none;    /* 黒丸（・）を消す */
-}
-
-/* 各項目（li） */
-nav li {
-  flex: 1;             /* ★これが重要：残りの余白を均等に分け合って幅いっぱいに広がる */
-  text-align: center;  /* 文字を中央揃えにする */
-}
-
-/* リンク部分（a） */
-nav a {
-  display: block;      /* ボタン全体をクリックできるようにする */
-  padding: 15px 0;     /* 上下の高さ調整 */
+  display: flex;
+  justify-content: space-around; /* 均等に余白を配分して配置（中央寄せなら center、右寄せなら flex-end） */
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
