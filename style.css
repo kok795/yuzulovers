@@ -1,8 +1,13 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   font-family: "Noto Sans JP", sans-serif;
   color: #282017;
   background: #fffdf8;
@@ -19,6 +24,7 @@ a {
   position: absolute;
   z-index: 100;
   top: 0;
+  left: 0;
   width: 100%;
   padding: 22px 6%;
   display: flex;
@@ -54,10 +60,11 @@ a {
   color: #e7bd68;
 }
 
-/* HERO */
+/* HERO（トップ写真） */
 .hero {
-  min-height: 850px;
-  height: 100vh;
+  width: 100%;
+  aspect-ratio: 1500 / 1000;
+  max-height: 90vh;
   position: relative;
   display: flex;
   align-items: center;
@@ -70,10 +77,11 @@ a {
 .hero-image {
   position: absolute;
   inset: 0;
-  background-image: url("https://yuzu-official.com/uploads/posts/thumbnail/20261022/088bc2db-23d8-4c62-80bd-8ac6e61d343a.jpg");
+  width: 100%;
+  height: 100%;
+  background-image: url("https://yuzu-official.com");
   background-size: cover;
-  background-position: center;
-  animation: zoom 12s ease-out;
+  background-position: center 20%;
 }
 
 .hero-overlay {
@@ -81,8 +89,8 @@ a {
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(15,12,9,.75),
-    rgba(15,12,9,.25)
+    rgba(15,12,9,.55),
+    rgba(15,12,9,.15)
   );
 }
 
@@ -106,6 +114,7 @@ a {
   font-size: clamp(55px, 10vw, 110px);
   font-weight: 400;
   letter-spacing: 5px;
+  margin: 0;
 }
 
 .hero h1 span {
@@ -122,6 +131,7 @@ a {
 .hero-message {
   font-size: 21px;
   letter-spacing: 3px;
+  margin: 0;
 }
 
 .hero-sub {
@@ -178,37 +188,24 @@ a {
   font-size: 14px;
   line-height: 2.5;
 }
-/* =========================
-   CONTENTS / EXPLORE YUZU
-========================= */
 
+/* CONTENTS / EXPLORE YUZU */
 .contents {
-  display: block !important;
+  display: block;
   position: relative;
-  visibility: visible !important;
-  opacity: 1 !important;
-
   width: 90%;
   max-width: 1400px;
-  margin: 60px auto !important;
-  padding: 80px 7% !important;
-
-  box-sizing: border-box;
+  margin: 60px auto;
+  padding: 80px 7%;
   background: #f5f0e7;
-
   border: 2px solid #c5a04a;
   border-radius: 20px;
-
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
 }
 
-/* 見出し */
 .contents .section-title {
-  display: block !important;
   text-align: center;
   margin-bottom: 55px;
-  visibility: visible !important;
-  opacity: 1 !important;
 }
 
 .contents .section-title h2 {
@@ -217,81 +214,44 @@ a {
   font-weight: 400;
   letter-spacing: 3px;
   color: #5b4527;
-
   display: inline-block;
   position: relative;
   padding-bottom: 18px;
 }
 
-/* ゴールドライン */
 .contents .section-title h2::after {
   content: "";
   position: absolute;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-
   width: 70px;
   height: 2px;
-
-  background: linear-gradient(
-    90deg,
-    #b68b43,
-    #e7bd68,
-    #b68b43
-  );
+  background: linear-gradient(90deg, #b68b43, #e7bd68, #b68b43);
 }
 
-/* カード配置 */
 .contents-grid {
   max-width: 1200px;
   margin: auto;
-
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 20px;
 }
 
-/* カード表示 */
-.contents-grid .content-card {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-  visibility: visible !important;
-}
-
-/* LIVE */
 .content-card:nth-child(4) {
   grid-column: 2 / span 2;
 }
 
-/* MOVIE */
 .content-card:nth-child(5) {
   grid-column: 4 / span 2;
 }
 
-/* スマートフォン */
-@media screen and (max-width: 800px) {
-  .contents {
-    width: 94%;
-    margin: 35px auto !important;
-    padding: 50px 15px !important;
-    border-radius: 15px;
-  }
-
-  .contents-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .content-card:nth-child(4),
-  .content-card:nth-child(5) {
-    grid-column: auto;
-  }
-
-  .contents .section-title h2 {
-    font-size: 30px;
-  }
+/* MESSAGE */
+.message {
+  padding: 120px 20px;
+  text-align: center;
 }
+
 /* FOOTER */
 .footer {
   padding: 65px 20px 35px;
@@ -353,112 +313,36 @@ a {
   }
 }
 
-@keyframes zoom {
-  from { transform: scale(1.1); }
-  to { transform: scale(1); }
-}
-
-/* MOBILE */
-@media(max-width: 800px) {
-  .header {
-    padding: 18px 5%;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  .navigation {
-    gap: 13px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .navigation a {
-    font-size: 9px;
-  }
-
-  .hero {
-    min-height: 700px;
-  }
-
-  .hero h1 {
-    font-size: 52px;
-  }
-
-  .hero-message {
-    font-size: 16px;
-  }
-
-  .contents-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .content-card,
-  .content-card:nth-child(4),
-  .content-card:nth-child(5) {
-    grid-column: auto;
-    min-height: 190px;
-    padding: 17px;
-  }
-
-  .content-card h3 {
-    font-size: 18px;
-  }
-
-  .introduction,
-  .message {
-    padding: 80px 20px;
-  }
-
-  .contents {
-    padding: 80px 5%;
-  }
-}
-
-@media(max-width: 430px) {
-  .navigation {
-    gap: 9px;
-  }
-
-  .navigation a {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .hero h1 {
-    font-size: 43px;
-  }
-
-  .hero-message {
-    font-size: 14px;
-  }
-}
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-/* テキスト選択を禁止 */
+/* テキスト・画像保護 */
 * {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
 
-/* 画像のドラッグを禁止 */
 img {
   -webkit-user-drag: none;
   user-drag: none;
 }
+
+/* MOVIE PAGE */
+.movie-info {
+  margin-top: 14px;
+  margin-bottom: 30px;
+  text-align: left;
+}
+
+.movie-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
 .movie-description {
+  font-size: 14px;
   line-height: 1.8;
+  color: #777;
 }
 
 .movie-description h3 {
@@ -481,6 +365,7 @@ img {
   text-decoration: underline;
   font-weight: 600;
 }
+
 .movie-hashtags {
   display: flex;
   flex-wrap: wrap;
@@ -493,43 +378,8 @@ img {
   font-size: 14px;
   font-weight: 600;
 }
-.movie-info {
-  margin-top: 14px;
-  margin-bottom: 30px;
-  text-align: left;
-}
 
-.movie-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: #333;
-  margin-bottom: 8px;
-}
-
-.movie-description {
-  font-size: 14px;
-  line-height: 1.8;
-  color: #777;
-}
-.movie-description {
-  line-height: 1.8;
-}
-
-.movie-description h3 {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-
-.movie-description p {
-  margin-bottom: 12px;
-}
-.movie-description .movie-hashtags span {
-  color: #3498db !important;
-  font-size: 14px !important;
-  font-weight: 600;
-}
-/* HEADER */
+/* SUB PAGES HEADER & FOOTER */
 .site-header {
   text-align: center;
   padding: 35px 15px 25px;
@@ -556,7 +406,6 @@ img {
   color: #999;
 }
 
-/* NAVIGATION */
 .main-navigation {
   display: flex;
   justify-content: center;
@@ -632,7 +481,6 @@ img {
   letter-spacing: 2px;
 }
 
-/* FOOTER */
 .site-footer {
   text-align: center;
   padding: 40px 15px 25px;
@@ -665,30 +513,7 @@ img {
   font-size: 10px;
 }
 
-/* MOBILE */
-@media screen and (max-width: 600px) {
-  .logo-main {
-    font-size: 23px;
-  }
-
-  .main-navigation {
-    gap: 15px;
-    padding: 15px 8px;
-  }
-
-  .main-navigation a {
-    font-size: 10px;
-  }
-
-  .coming-soon h1 {
-    font-size: 24px;
-  }
-
-  .footer-navigation {
-    gap: 13px;
-  }
-}
-/* BIOGRAPHY：年号とタイムラインの〇の間隔調整 */
+/* BIOGRAPHY */
 .timeline-year {
   padding-right: 15px;
 }
@@ -696,13 +521,12 @@ img {
 .timeline-item {
   column-gap: 15px;
 }
+
 .timeline {
   margin-top: 40px;
 }
-/* =========================
-   DISCOGRAPHY
-========================= */
 
+/* DISCOGRAPHY */
 .discography-page {
   max-width: 1100px;
   margin: 0 auto;
@@ -763,6 +587,9 @@ img {
 
 .disco-list {
   min-height: 250px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px 24px;
 }
 
 .disco-loading {
@@ -770,32 +597,6 @@ img {
   color: #888;
   padding: 60px 0;
   font-size: 14px;
-}
-
-@media (max-width: 600px) {
-  .discography-page {
-    padding: 50px 16px 70px;
-  }
-
-  .discography-heading h1 {
-    font-size: 27px;
-  }
-
-  .disco-category {
-    gap: 7px;
-  }
-
-  .disco-filter {
-    padding: 8px 12px;
-    font-size: 11px;
-  }
-}
-/* DISCOGRAPHY 作品カード */
-
-.disco-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 38px 24px;
 }
 
 .disco-item {
@@ -819,11 +620,13 @@ img {
 }
 
 .disco-no-image {
+  aspect-ratio: 1 / 1;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #b2a58f;
+  border: 1px solid #c5a04a;
+  color: #c5a04a;
   letter-spacing: 3px;
   font-size: 13px;
 }
@@ -847,23 +650,6 @@ img {
   color: #333;
 }
 
-@media (max-width: 600px) {
-  .disco-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 14px;
-  }
-
-  .disco-title {
-    font-size: 14px;
-  }
-}
-/* 画像の保存・ドラッグを抑止 */
-img {
-  -webkit-user-drag: none;
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
 .disco-pagination {
   display: flex;
   justify-content: center;
@@ -876,297 +662,228 @@ img {
 .disco-pagination button {
   background: transparent;
   border: 1px solid #c5a04a;
-  color: inherit;
-  padding: 10px 15px;
-  cursor: pointer;
-  transition: 0.3s;
+color: inherit;
+padding: 10px 15px;
+cursor: pointer;
+transition: 0.3s;
 }
-
 .disco-pagination button.active,
 .disco-pagination button:hover:not(:disabled) {
-  background: #c5a04a;
-  color: white;
+background: #c5a04a;
+color: white;
 }
-
 .disco-pagination button:disabled {
-  opacity: 0.35;
-  cursor: default;
+opacity: 0.35;
+cursor: default;
 }
-
-.disco-no-image {
-  aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #c5a04a;
-  color: #c5a04a;
-  letter-spacing: 3px;
-}
-
-  border: 1px solid rgba(212,175,55,0.7);
-  border-radius: 50%;
-  background: rgba(0,0,0,0.65);
-  color: #d4af37;
-  font-size: 22px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.yl-arrow:hover {
-  background: #d4af37;
-  color: #111;
-}
-
-.yl-prev {
-  left: 15px;
-}
-
-.yl-next {
-  right: 15px;
-}
-
-/* DOTS */
-
-.yl-dots {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  display: flex;
-  gap: 12px;
-}
-
-.yl-dot {
-  width: 11px;
-  height: 11px;
-  padding: 0;
-  border: 1px solid #d4af37;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-
-.yl-dot.active {
-  background: #d4af37;
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-  .yl-slider {
-    height: 280px;
-  }
-
-  .yl-banner-overlay {
-    padding: 35px 30px;
-  }
-
-  .yl-banner-overlay h2 {
-    font-size: 27px;
-    letter-spacing: 1px;
-  }
-
-  .yl-banner-overlay p {
-    font-size: 14px;
-  }
-
-  .yl-banner-label {
-    font-size: 10px;
-    letter-spacing: 3px;
-  }
-
-  .yl-banner-button {
-    padding: 10px 18px;
-    font-size: 10px;
-  }
-
-  .yl-arrow {
-    width: 34px;
-    height: 34px;
-    font-size: 17px;
-  }
-
-  .yl-prev {
-    left: 8px;
-  }
-
-  .yl-next {
-    right: 8px;
-  }
-}
-/* ==========================
-   YUZU LOVERS SLIDE BANNER
-========================== */
-
+/* YUZU LOVERS SLIDE BANNER */
 .yuzu-carousel {
-  position: relative;
-  width: 95%;
-  max-width: 1200px;
-  margin: 35px auto;
-  overflow: hidden;
-  border: 1px solid #c9a227;
-  border-radius: 10px;
-
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  user-select: none;
+position: relative;
+width: 95%;
+max-width: 1200px;
+margin: 35px auto;
+overflow: hidden;
+border: 1px solid #c9a227;
+border-radius: 10px;
 }
-
 .yuzu-carousel-track {
-  display: flex;
-  width: 100%;
-  transition: transform 0.65s ease;
-  will-change: transform;
+display: flex;
+width: 100%;
+transition: transform 0.65s ease;
+will-change: transform;
 }
-
 .yuzu-carousel-slide {
-  flex: 0 0 100%;
-  width: 100%;
-  aspect-ratio: 16 / 6;
-  display: block;
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  -webkit-user-drag: none;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-touch-callout: none;
+flex: 0 0 100%;
+width: 100%;
+aspect-ratio: 16 / 6;
+display: block;
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
 }
-
-/* 矢印 */
-
 .yuzu-carousel-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 5;
-
-  width: 44px;
-  height: 44px;
-
-  border: 1px solid #d4af37;
-  border-radius: 50%;
-
-  background: rgba(0, 0, 0, 0.7);
-  color: #d4af37;
-
-  font-size: 30px;
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  transition: 0.3s;
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+z-index: 5;
+width: 44px;
+height: 44px;
+border: 1px solid #d4af37;
+border-radius: 50%;
+background: rgba(0, 0, 0, 0.7);
+color: #d4af37;
+font-size: 30px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: 0.3s;
+}.yuzu-carousel-arrow:hover {
+background: #d4af37;
+color: #111;
 }
-
-.yuzu-carousel-arrow:hover {
-  background: #d4af37;
-  color: #111;
-}
-
 .yuzu-carousel-arrow.prev {
-  left: 15px;
+left: 15px;
 }
-
 .yuzu-carousel-arrow.next {
-  right: 15px;
+right: 15px;
 }
-
-/* ドット */
-
 .yuzu-carousel-dots {
-  position: absolute;
-  bottom: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-
-  display: flex;
-  gap: 10px;
+position: absolute;
+bottom: 15px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 5;
+display: flex;
+gap: 10px;
 }
-
 .yuzu-carousel-dots button {
-  width: 11px;
-  height: 11px;
-  padding: 0;
-
-  border: 1px solid #d4af37;
-  border-radius: 50%;
-
-  background: rgba(0, 0, 0, 0.4);
-  cursor: pointer;
+width: 11px;
+height: 11px;
+padding: 0;
+border: 1px solid #d4af37;
+border-radius: 50%;
+background: rgba(0, 0, 0, 0.4);
+cursor: pointer;
 }
-
 .yuzu-carousel-dots button.active {
-  background: #d4af37;
+background: #d4af37;
 }
-
-/* スマートフォン */
-
-@media (max-width: 768px) {
-
-  .yuzu-carousel {
-    width: 94%;
-    border-radius: 7px;
-  }
-
-  .yuzu-carousel-slide {
-    aspect-ratio: 16 / 9;
-  }
-
-  .yuzu-carousel-arrow {
-    width: 35px;
-    height: 35px;
-    font-size: 24px;
-  }
-
-  .yuzu-carousel-arrow.prev {
-    left: 8px;
-  }
-
-  .yuzu-carousel-arrow.next {
-    right: 8px;
-  }
-  /* ★最初の質問：ヘッダーのズレ・右の余白をなくす修正 */
-*, *::before, *::after {
-  box-sizing: border-box;
+/* MOBILE（スマホ表示の調整） */
+@media (max-width: 800px) {
+.header {
+padding: 15px 4%;
+flex-direction: column;
+gap: 10px;
 }
-
-/* ★トップのゆずの写真を横幅いっぱいに広げ、顔が切れないように表示 */
+.logo {
+font-size: 20px;
+}
+.navigation {
+gap: 10px;
+flex-wrap: wrap;
+justify-content: center;
+}
+.navigation a {
+font-size: 9px;
+}
+/* スマホで写真が左右に切れないように比率を維持 */
 .hero {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  aspect-ratio: 1500 / 1000; /* 送っていただいた写真の縦横比に合わせる */
-  max-height: 90vh;          /* PC画面で縦に大きすぎないように調整 */
+aspect-ratio: 1500 / 1050;
+height: auto;
+min-height: 360px;
+padding-top: 85px;
+padding-bottom: 25px;
 }
-
-.hero-image {
-  background-size: cover;
-  background-position: center 20%; /* お二人の顔が中心にくるよう少し上寄りに調整 */
+.hero-content {
+padding: 15px;
 }
-
-/* スマホで見たときに写真が切れないようにする設定 */
-@media (max-width: 768px) {
-  .hero {
-    height: auto;
-    min-height: 65vw; /* 写真の比率に合わせて高さを自動調整 */
-    padding-top: 90px; /* メニューと文字が重ならないための余白 */
-    padding-bottom: 40px;
-  }
-  
-  .hero-image {
-    background-size: cover;
-    background-position: center top;
-  }
+.eyebrow {
+font-size: 9px;
+margin-bottom: 8px;
 }
-
-  .yuzu-carousel-dots {
-    bottom: 10px;
-  }
-  }
+.hero h1 {
+font-size: 36px;
+}
+.gold-line {
+margin: 14px auto;
+}
+.hero-message {
+font-size: 14px;
+}
+.hero-sub {
+font-size: 11px;
+margin-top: 6px;
+}
+.hero-button {
+margin-top: 18px;
+padding: 10px 24px;
+font-size: 10px;
+}
+.contents {
+width: 94%;
+margin: 35px auto;
+padding: 50px 15px;
+border-radius: 15px;
+}
+.contents-grid {
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+}
+.content-card,
+.content-card:nth-child(4),
+.content-card:nth-child(5) {
+grid-column: auto;
+min-height: 190px;
+padding: 17px;
+}
+.content-card h3 {
+font-size: 18px;
+}
+.contents .section-title h2 {
+font-size: 30px;
+}
+.introduction,
+.message {
+padding: 80px 20px;
+}
+.yuzu-carousel {
+width: 94%;
+border-radius: 7px;
+}
+.yuzu-carousel-slide {
+aspect-ratio: 16 / 9;
+}
+.yuzu-carousel-arrow {
+width: 35px;
+height: 35px;
+font-size: 24px;
+}
+.yuzu-carousel-arrow.prev {
+left: 8px;
+}
+.yuzu-carousel-arrow.next {
+right: 8px;
+}
+.yuzu-carousel-dots {
+bottom: 10px;
+}
+}
+@media (max-width: 600px) {
+.logo-main {
+font-size: 23px;
+}
+.main-navigation {
+gap: 15px;
+padding: 15px 8px;
+}
+.main-navigation a {
+font-size: 10px;
+}
+.coming-soon h1 {
+font-size: 24px;
+}
+.footer-navigation {
+gap: 13px;
+}
+.discography-page {
+padding: 50px 16px 70px;
+}
+.discography-heading h1 {
+font-size: 27px;
+}
+.disco-category {
+gap: 7px;
+}
+.disco-filter {
+padding: 8px 12px;
+font-size: 11px;
+}
+.disco-list {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 28px 14px;
+}
+.disco-title {
+font-size: 14px;
+}
+}
